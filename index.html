@@ -4,172 +4,342 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>הזמנת אוכל</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #f97316;
+            --primary-hover: #ea580c;
+            --primary-dark: #c2410c;
+            --accent-warm: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fef3c7 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 20px 40px -15px rgba(249, 115, 22, 0.15), 0 0 25px rgba(0, 0, 0, 0.05);
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f3f4f6;
+            --border-active: #f97316;
+            --card-radius: 24px;
+            --bit-color: #00b0ca;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
+            font-family: 'Rubik', 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
             margin: 0;
-            padding: 20px;
+            padding: 25px 15px;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
+            align-items: flex-start;
         }
+
         .container {
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            max-width: 500px;
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 35px 28px;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            max-width: 520px;
             width: 100%;
             position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: fadeIn 0.4s ease-out;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         h1 {
-            color: #d9534f;
+            color: var(--primary-dark);
             text-align: center;
-            margin-bottom: 5px;
-            font-size: 22px;
+            margin: 0 0 6px 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
         }
+
         .subtitle {
             text-align: center;
             font-size: 16px;
-            color: #555;
-            margin-bottom: 12px;
-            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-weight: 500;
         }
+
         #todayOrdersCount {
             display: none;
-            background-color: #e8f4fd;
-            color: #0d6efd;
-            border: 1px solid #b6d4fe;
-            border-radius: 20px;
-            padding: 6px 14px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            padding: 8px 18px;
             text-align: center;
             font-size: 14px;
-            font-weight: bold;
+            font-weight: 600;
             width: fit-content;
-            margin: 0 auto 15px auto;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
         }
+
         .header-image {
             width: 100%;
             height: auto;
-            max-height: 220px;
+            max-height: 230px;
             object-fit: contain;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            border-radius: 16px;
+            margin-bottom: 22px;
             display: none;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08));
         }
+
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
+
         label.section-label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 10px;
-            font-size: 16px;
-            color: #333;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 5px;
-        }
-        input[type="text"], input[type="email"], textarea, select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 15px;
-            font-family: inherit;
-        }
-        textarea {
-            resize: vertical;
-            height: 80px;
-        }
-        .options-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .radio-item, .checkbox-item {
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 8px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #374151;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        label.section-label::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        input[type="text"], input[type="email"], textarea, select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid #e5e7eb;
+            background-color: #fafafa;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 85px;
+        }
+
+        .options-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+        }
+
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background-color: #ffffff;
+            border: 1.5px solid #e5e7eb;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .radio-item:hover, .checkbox-item:hover {
+            border-color: #fdba74;
+            background-color: #fff7ed;
+            transform: translateY(-1px);
+        }
+
+        .radio-item:has(input:checked), .checkbox-item:has(input:checked) {
+            border-color: var(--primary);
+            background-color: #fff7ed;
+            color: var(--primary-dark);
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(249, 115, 22, 0.1);
+        }
+
+        .radio-item input, .checkbox-item input {
+            accent-color: var(--primary);
+            width: 17px;
+            height: 17px;
+            margin: 0;
             cursor: pointer;
         }
+
         .btn-submit {
-            background-color: #d9534f;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
             color: white;
             border: none;
-            padding: 12px;
+            padding: 15px;
             width: 100%;
-            border-radius: 6px;
+            border-radius: 14px;
             font-size: 18px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px -4px rgba(234, 88, 12, 0.4);
+            letter-spacing: -0.2px;
         }
+
         .btn-submit:hover {
-            background-color: #c9302c;
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(234, 88, 12, 0.5);
         }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
         .btn-submit:disabled, fieldset:disabled {
-            background-color: #e9ecef;
+            background: #e5e7eb;
+            color: #9ca3af;
             cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
             opacity: 0.7;
         }
+
+        fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
         #closed-message {
             display: block;
-            margin-bottom: 20px;
-            padding: 15px;
-            background-color: #f8d7da;
-            color: #721c24;
-            border-radius: 6px;
+            margin-bottom: 22px;
+            padding: 16px;
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
             text-align: center;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.08);
         }
+
         #confirmationScreen {
             display: none;
             text-align: center;
-            padding: 20px 10px;
+            padding: 15px 5px;
+            animation: fadeIn 0.4s ease;
         }
+
         #confirmationScreen h2 {
-            color: #28a745;
-            font-size: 24px;
-            margin-bottom: 15px;
+            color: #15803d;
+            font-size: 26px;
+            margin-bottom: 12px;
+            font-weight: 800;
         }
+
         #confirmationScreen p {
-            font-size: 18px;
-            color: #333;
+            font-size: 17px;
+            color: #4b5563;
             line-height: 1.6;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
+
         .bit-container {
-            background-color: #f0fbff;
-            border: 2px solid #00b0ca;
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 25px;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+            border: 1.5px solid #a5f3fc;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 26px;
+            box-shadow: 0 8px 20px -6px rgba(0, 176, 202, 0.15);
         }
+
         .bit-btn {
-            background-color: #00b0ca;
+            background: linear-gradient(135deg, #00b0ca 0%, #0891b2 100%);
             color: #ffffff !important;
             text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-weight: bold;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 700;
             display: inline-block;
-            font-size: 18px;
-            box-shadow: 0 4px 10px rgba(0, 176, 202, 0.3);
-            transition: background-color 0.2s;
+            font-size: 17px;
+            box-shadow: 0 8px 18px -4px rgba(0, 176, 202, 0.4);
+            transition: all 0.25s ease;
         }
+
         .bit-btn:hover {
-            background-color: #0095ab;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px -4px rgba(0, 176, 202, 0.55);
         }
-        .btn-new-order {
-            background-color: #6c757d;
+
+        .phone-box {
+            background: #ffffff;
+            border: 1.5px dashed #06b6d4;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn-copy {
+            background-color: var(--bit-color);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-size: 16px;
+            padding: 8px 14px;
+            border-radius: 8px;
             cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: background-color 0.2s;
         }
+
+        .btn-copy:hover {
+            background-color: #0891b2;
+        }
+
+        .btn-new-order {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            border: 1.5px solid #e5e7eb;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-new-order:hover {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+
         #adminPanel {
             display: none;
             position: fixed;
@@ -177,69 +347,92 @@
             left: 50%;
             transform: translate(-50%, -50%);
             background-color: #fff;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
             z-index: 1000;
-            width: 320px;
-            border: 2px solid #333;
+            width: 330px;
+            border: 1px solid #e5e7eb;
         }
+
         #adminPanel h3 {
             margin-top: 0;
-            color: #333;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 8px;
+            color: #111827;
+            font-size: 18px;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 10px;
         }
+
         .admin-section {
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
+
         .admin-section label {
-            font-weight: bold;
-            font-size: 14px;
+            font-weight: 600;
+            font-size: 13.5px;
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            color: #4b5563;
         }
+
         .toggle-container {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            font-weight: 600;
         }
+
         .btn-admin-action {
-            background-color: #0275d8;
+            background-color: #2563eb;
             color: white;
             border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
+            padding: 10px 14px;
+            border-radius: 8px;
             cursor: pointer;
             width: 100%;
             font-size: 14px;
-            margin-top: 5px;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: background 0.2s;
         }
+
+        .btn-admin-action:hover {
+            background-color: #1d4ed8;
+        }
+
         .btn-admin-export {
-            background-color: #5cb85c;
+            background-color: #16a34a;
             color: white;
             border: none;
-            padding: 10px 12px;
-            border-radius: 4px;
+            padding: 11px 14px;
+            border-radius: 8px;
             cursor: pointer;
             width: 100%;
             font-size: 14px;
-            font-weight: bold;
-            margin-top: 5px;
+            font-weight: 700;
+            margin-top: 6px;
+            transition: background 0.2s;
         }
+
+        .btn-admin-export:hover {
+            background-color: #15803d;
+        }
+
         .close-admin {
-            background-color: #6c757d;
+            background-color: #9ca3af;
             color: white;
             border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
+            padding: 9px 14px;
+            border-radius: 8px;
             cursor: pointer;
             width: 100%;
-            margin-top: 15px;
+            margin-top: 14px;
+            font-weight: 600;
         }
+
         #newUserGroup {
             display: none;
-            margin-top: 10px;
+            margin-top: 12px;
         }
     </style>
 </head>
@@ -281,7 +474,7 @@
                 </div>
 
                 <!-- סוג המנה / החומוס / הבשר -->
-                <div class="form-group">
+                <div class="form-group" id="meatLabelGroup">
                     <label class="section-label" id="meatLabel">סוג המנה:</label>
                     <div class="options-group" id="meatOptionsGroup"></div>
                 </div>
@@ -309,11 +502,17 @@
         <p>ההזמנה נשלחה למרכז ההזמנות <strong>"LalushMobile"</strong> וצפויה להיות מוגשת עד השעה <strong>12:00</strong></p>
         
         <div class="bit-container">
-            <p style="margin: 0 0 12px 0; font-weight: bold; color: #004085; font-size: 17px;">תשלום עבור ההזמנה ב-bit:</p>
-            <a id="bitPayBtn" href="#" class="bit-btn">
-                💙 מעבר לתשלום באפליקציית bit
+            <p style="margin: 0 0 14px 0; font-weight: 700; color: #0f766e; font-size: 17px;" id="bitAmountText">תשלום עבור ההזמנה ב-bit:</p>
+            
+            <a id="bitPayBtn" href="bit://" class="bit-btn">
+                💙 פתח את אפליקציית bit
             </a>
-            <p style="font-size: 13px; color: #666; margin: 10px 0 0 0;">(אם האפליקציה לא נפתחה אוטומטית, לחץ על הכפתור למעלה)</p>
+
+            <div class="phone-box">
+                <span id="displayBitPhoneText" style="font-size: 15px; color: #1e293b; font-weight: 700;">מספר להעברה: טוען...</span>
+                <button type="button" class="btn-copy" onclick="copyBitPhone()">העתק מספר</button>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 10px 0 0 0;">(פתח את האפליקציה והדבק את המספר לביצוע התשלום)</p>
         </div>
 
         <button class="btn-new-order" onclick="resetToNewOrder()">ביצוע הזמנה נוספת</button>
@@ -344,10 +543,16 @@
         <select id="adminProviderSelect"></select>
     </div>
 
-    <!-- שדה חדש: שינוי מספר טלפון לתשלום ב-BIT -->
+    <!-- שדה עדכון מספר טלפון ל-BIT -->
     <div class="admin-section">
         <label for="adminBitPhoneInput">מספר טלפון לתשלום ב-BIT:</label>
         <input type="text" id="adminBitPhoneInput" placeholder="0501234567">
+    </div>
+
+    <!-- שדה עדכון קישור תשלום אישי של BIT -->
+    <div class="admin-section">
+        <label for="adminBitLinkInput">קישור תשלום אישי מ-bit (לא חובה):</label>
+        <input type="text" id="adminBitLinkInput" placeholder="https://www.bitpay.co.il/app/me/...">
         <button class="btn-admin-action" onclick="saveCategoryAndProvider()">עדכן הגדרות מערכת</button>
     </div>
 
@@ -363,8 +568,8 @@
 <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9caQCA9vvd84hEWHbGurfT-nU_UEnwIzYLdUS-OSA48w_SoZAk7REVxb-wf21iWIP/exec';
 
-    // משתנה דינמי למספר טלפון לתשלום ב-bit (נטען מ-Google Sheets)
     let currentBitPhone = "0501234567";
+    let currentBitLink = "";
     const BIT_DEFAULT_AMOUNT = "45"; 
 
     const categoriesData = {
@@ -422,10 +627,13 @@
     const adminCategorySelect = document.getElementById('adminCategorySelect');
     const adminProviderSelect = document.getElementById('adminProviderSelect');
     const adminBitPhoneInput = document.getElementById('adminBitPhoneInput');
+    const adminBitLinkInput = document.getElementById('adminBitLinkInput');
     const adminEmailInput = document.getElementById('adminEmailInput');
     const breadFormGroup = document.getElementById('breadFormGroup');
     const todayOrdersCount = document.getElementById('todayOrdersCount');
     const bitPayBtn = document.getElementById('bitPayBtn');
+    const displayBitPhoneText = document.getElementById('displayBitPhoneText');
+    const bitAmountText = document.getElementById('bitAmountText');
 
     let globalUsersData = {};
 
@@ -516,6 +724,12 @@
                 if (data.bitPhone) {
                     currentBitPhone = data.bitPhone;
                     adminBitPhoneInput.value = data.bitPhone;
+                    displayBitPhoneText.innerText = `מספר להעברה: ${data.bitPhone}`;
+                }
+
+                if (data.bitLink) {
+                    currentBitLink = data.bitLink;
+                    adminBitLinkInput.value = data.bitLink;
                 }
 
                 adminCategorySelect.value = activeCat;
@@ -611,6 +825,7 @@
         const selectedCat = adminCategorySelect.value;
         const selectedProv = adminProviderSelect.value;
         const newBitPhone = adminBitPhoneInput.value.trim().replace(/[^0-9]/g, '');
+        const newBitLink = adminBitLinkInput.value.trim();
 
         if (!newBitPhone) {
             alert('נא להזין מספר טלפון תקין ל-BIT');
@@ -618,6 +833,7 @@
         }
 
         currentBitPhone = newBitPhone;
+        currentBitLink = newBitLink;
 
         fetch(SCRIPT_URL, {
             method: 'POST',
@@ -627,12 +843,30 @@
                 action: 'updateCategoryAndProvider', 
                 category: selectedCat,
                 provider: selectedProv,
-                bitPhone: newBitPhone
+                bitPhone: newBitPhone,
+                bitLink: newBitLink
             })
         }).then(() => {
             renderDynamicForm(selectedCat, selectedProv);
+            displayBitPhoneText.innerText = `מספר להעברה: ${newBitPhone}`;
             alert('כל ההגדרות (כולל מספר הטלפון ל-BIT) עודכנו בהצלחה!');
             checkSystemStatus();
+        });
+    }
+
+    function copyBitPhone() {
+        if (!navigator.clipboard) {
+            const temp = document.createElement("input");
+            temp.value = currentBitPhone;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            alert(`המספר ${currentBitPhone} הועתק ללוח!`);
+            return;
+        }
+        navigator.clipboard.writeText(currentBitPhone).then(() => {
+            alert(`המספר ${currentBitPhone} הועתק ללוח!`);
         });
     }
 
@@ -732,11 +966,13 @@
             submitBtn.disabled = false;
             submitBtn.innerText = 'שלח הזמנה';
 
-            const bitDeepLink = `bit://send?phone=${currentBitPhone}&amount=${paymentAmount}`;
-            bitPayBtn.href = bitDeepLink;
-            bitPayBtn.innerText = `💙 מעבר לתשלום ${paymentAmount} ₪ באפליקציית bit`;
+            bitAmountText.innerText = `תשלום עבור ההזמנה ב-bit (סך: ${paymentAmount} ₪):`;
+            displayBitPhoneText.innerText = `מספר להעברה: ${currentBitPhone}`;
 
-            window.location.href = bitDeepLink;
+            const targetUrl = currentBitLink ? currentBitLink : "bit://";
+            bitPayBtn.href = targetUrl;
+
+            window.location.href = targetUrl;
         })
         .catch(error => {
             console.error('Error:', error);
