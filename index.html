@@ -68,6 +68,10 @@
             font-weight: 800;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
             letter-spacing: -0.3px;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
         .subtitle {
@@ -102,6 +106,10 @@
             margin-bottom: 22px;
             display: none;
             filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
         .form-group {
@@ -371,6 +379,8 @@
             z-index: 1000;
             width: 340px;
             max-width: calc(100vw - 24px);
+            max-height: calc(100dvh - 32px);
+            overflow-y: auto;
             border: 1px solid var(--card-border);
             color: var(--text-primary);
         }
@@ -916,6 +926,26 @@
             toggleAdminPanel(true);
         }
     });
+
+    // פתיחת ניהול נוחה מהטלפון (ומהמחשב): 5 הקשות מהירות על הכותרת או תמונת המנה בתוך 2 שניות
+    let adminTapCount = 0;
+    let adminTapTimer = null;
+
+    function handleAdminSecretTap() {
+        adminTapCount++;
+        clearTimeout(adminTapTimer);
+        if (adminTapCount >= 5) {
+            adminTapCount = 0;
+            toggleAdminPanel(true);
+            return;
+        }
+        adminTapTimer = setTimeout(function() {
+            adminTapCount = 0;
+        }, 2000);
+    }
+
+    mainTitle.addEventListener('click', handleAdminSecretTap);
+    headerImg.addEventListener('click', handleAdminSecretTap);
 
     function toggleAdminPanel(show) {
         document.getElementById('adminPanel').style.display = show ? 'block' : 'none';
